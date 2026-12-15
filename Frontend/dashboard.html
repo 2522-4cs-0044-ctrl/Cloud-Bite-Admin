@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Bite | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>CLOUD BITE</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Food Management</a>
+                <a href="#">Categories</a>
+                <a href="#">Orders</a>
+                <a href="#">Customers</a>
+                <a href="#">Riders</a>
+                <a href="#">Meal Plans</a>
+                <a href="#">Promotions</a>
+                <a href="#">Payments</a>
+                <a href="#">Reviews</a>
+                <a href="#">Settings</a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Admin!</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span>Administrator</span>
+                    <div class="profile-icon">A</div>
+                </div>
+            </header>
+
+            <!-- Statistics Cards -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2>250</h2>
+                    <span>All orders</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Revenue</p>
+                    <h2>Rs. 85,000</h2>
+                    <span>Overall revenue</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Customers</p>
+                    <h2>180</h2>
+                    <span>Registered customers</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Orders</p>
+                    <h2>18</h2>
+                    <span>Need attention</span>
+                </div>
+
+            </section>
+
+            <!-- Recent Orders -->
+            <section class="orders-section">
+
+                <div class="section-heading">
+                    <h2>Recent Orders</h2>
+                    <button onclick="viewAllOrders()">View All</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Food Item</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>#CB101</td>
+                                <td>Ali Ahmed</td>
+                                <td>Biryani</td>
+                                <td>Rs. 850</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CB102</td>
+                                <td>Sara Khan</td>
+                                <td>Chicken Karahi</td>
+                                <td>Rs. 1,500</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CB103</td>
+                                <td>Ahmed Raza</td>
+                                <td>Zinger Burger</td>
+                                <td>Rs. 650</td>
+                                <td><span class="status preparing">Preparing</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#CB104</td>
+                                <td>Ayesha Noor</td>
+                                <td>Beef Pulao</td>
+                                <td>Rs. 900</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>© 2026 Cloud Bite. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
