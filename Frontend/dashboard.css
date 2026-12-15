@@ -1,4 +1,8 @@
 
+/* =================================
+   CLOUD BITE ADMIN DASHBOARD
+================================= */
+
 /* General Settings */
 * {
     margin: 0;
@@ -12,20 +16,25 @@ body {
     color: #3E2723;
 }
 
-/* Main Dashboard Layout */
+/* Main Layout */
 .dashboard-container {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* =================================
+   SIDEBAR
+================================= */
+
 .sidebar {
     width: 250px;
+    min-height: 100vh;
     background-color: #3E2723;
     color: white;
     padding: 25px 18px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .logo {
@@ -57,6 +66,7 @@ body {
     padding: 13px 15px;
     border-radius: 8px;
     transition: 0.3s;
+    font-size: 14px;
 }
 
 .sidebar nav a:hover,
@@ -74,13 +84,17 @@ body {
     color: white;
     font-size: 15px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .logout-btn:hover {
     background-color: #BF360C;
 }
 
-/* Main Content */
+/* =================================
+   MAIN CONTENT
+================================= */
+
 .main-content {
     flex: 1;
     padding: 30px;
@@ -98,12 +112,15 @@ body {
 .topbar h1 {
     font-size: 28px;
     margin-bottom: 7px;
+    color: #3E2723;
 }
 
 .topbar p {
     color: #8D7770;
+    font-size: 14px;
 }
 
+/* Admin Profile */
 .admin-profile {
     display: flex;
     align-items: center;
@@ -123,7 +140,10 @@ body {
     font-size: 20px;
 }
 
-/* Statistics Cards */
+/* =================================
+   STATISTICS CARDS
+================================= */
+
 .stats-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -137,6 +157,12 @@ body {
     border-radius: 12px;
     box-shadow: 0 3px 12px rgba(62, 39, 35, 0.07);
     border-left: 4px solid #E65100;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.12);
 }
 
 .stat-card p {
@@ -156,7 +182,10 @@ body {
     font-size: 12px;
 }
 
-/* Recent Orders Section */
+/* =================================
+   RECENT ORDERS
+================================= */
+
 .orders-section {
     background-color: white;
     padding: 25px;
@@ -173,6 +202,7 @@ body {
 
 .section-heading h2 {
     font-size: 21px;
+    color: #3E2723;
 }
 
 .section-heading button {
@@ -182,13 +212,17 @@ body {
     padding: 10px 17px;
     border-radius: 7px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .section-heading button:hover {
     background-color: #BF360C;
 }
 
-/* Orders Table */
+/* =================================
+   ORDERS TABLE
+================================= */
+
 .table-container {
     overflow-x: auto;
 }
@@ -199,7 +233,8 @@ table {
     text-align: left;
 }
 
-th, td {
+th,
+td {
     padding: 16px 12px;
     border-bottom: 1px solid #F0E8E3;
     white-space: nowrap;
@@ -213,13 +248,18 @@ th {
 
 td {
     font-size: 14px;
+    color: #5D4037;
 }
 
-/* Order Status */
+/* =================================
+   ORDER STATUS
+================================= */
+
 .status {
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 12px;
+    display: inline-block;
 }
 
 .pending {
@@ -237,7 +277,10 @@ td {
     color: #3156A5;
 }
 
-/* Footer */
+/* =================================
+   FOOTER
+================================= */
+
 footer {
     text-align: center;
     color: #A1887F;
@@ -245,20 +288,27 @@ footer {
     margin-top: 35px;
 }
 
-/* Responsive Design */
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 1000px) {
+
     .stats-container {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 @media (max-width: 650px) {
+
     .dashboard-container {
         flex-direction: column;
     }
 
     .sidebar {
         width: 100%;
+        min-height: auto;
     }
 
     .sidebar nav {
@@ -294,4 +344,5 @@ footer {
     .orders-section {
         padding: 15px;
     }
+
 }
