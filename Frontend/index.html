@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Bite | Admin Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- LEFT SIDE: FOOD IMAGE -->
+        <section class="food-section">
+
+            <div class="food-overlay">
+
+                <div class="brand">
+                    CLOUD <span>BITE.</span>
+                </div>
+
+                <div class="food-content">
+                    <p class="small-heading">FRESH FOOD. HAPPY PEOPLE.</p>
+
+                    <h1>
+                        Manage your kitchen.
+                        <span>Serve happiness.</span>
+                    </h1>
+
+                    <p class="food-description">
+                        Fresh Food, Delivered Your Way.
+                        Manage your food, orders and kitchen
+                        operations with Cloud Bite.
+                    </p>
+                </div>
+
+                <p class="food-footer">
+                    © 2026 CLOUD BITE. All rights reserved.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <div class="mobile-brand">
+                    CLOUD <span>BITE.</span>
+                </div>
+
+                <p class="welcome-label">WELCOME BACK</p>
+
+                <h2>Admin Login</h2>
+
+                <p class="subtitle">
+                    Login to manage your Cloud Bite kitchen.
+                </p>
+
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address / Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="email"
+                            placeholder="Enter email or phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="show-password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="forgot-row">
+
+                        <a href="#" id="forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <button type="submit" class="login-button">
+                        Login to Dashboard
+                    </button>
+
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+
+                    <button type="button" class="google-button" id="googleLogin">
+
+                        <span class="google-icon">G</span>
+
+                        Continue with Google
+
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+
+                <p class="security-note">
+                    Secure Admin Access | Cloud Bite
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

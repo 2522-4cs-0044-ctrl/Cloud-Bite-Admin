@@ -1,0 +1,352 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #FAF8F5;
+    color: #39291F;
+}
+
+
+/* MAIN SPLIT SCREEN */
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* LEFT FOOD IMAGE SECTION */
+
+.food-section {
+    width: 50%;
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            rgba(35, 20, 10, 0.35),
+            rgba(35, 20, 10, 0.78)
+        ),
+        url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+.food-overlay {
+    min-height: 100vh;
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand span,
+.mobile-brand span {
+    color: #FF8A45;
+}
+
+.food-content {
+    max-width: 500px;
+}
+
+.small-heading {
+    color: #FFB17D;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.food-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.food-content h1 span {
+    display: block;
+    color: #FF9A5A;
+}
+
+.food-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #F5EAE1;
+    max-width: 390px;
+}
+
+.food-footer {
+    font-size: 12px;
+    color: #E8DCD3;
+}
+
+
+/* RIGHT LOGIN SECTION */
+
+.form-section {
+    width: 50%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 25px;
+    background-color: #FAF8F5;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.mobile-brand {
+    display: none;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.welcome-label {
+    color: #E65100;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.login-card h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #82766E;
+    font-size: 14px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 52px;
+
+    border: 1px solid #E5DDD6;
+    border-radius: 12px;
+
+    background-color: white;
+    padding: 0 15px;
+
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #E65100;
+    box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.10);
+}
+
+
+/* PASSWORD FIELD */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: none;
+    color: #E65100;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* FORGOT PASSWORD */
+
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.forgot-row a {
+    color: #E65100;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 53px;
+
+    background-color: #E65100;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background-color: #BF4400;
+}
+
+
+/* DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #A49A93;
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #E5DDD6;
+}
+
+
+/* GOOGLE BUTTON */
+
+.google-button {
+    width: 100%;
+    height: 52px;
+
+    background-color: white;
+    border: 1px solid #E5DDD6;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.google-button:hover {
+    background-color: #FFF1E8;
+}
+
+.google-icon {
+    color: #4285F4;
+    font-size: 19px;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+
+/* MESSAGE */
+
+#message {
+    margin-top: 18px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* SECURITY NOTE */
+
+.security-note {
+    text-align: center;
+    color: #A49A93;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .food-section {
+        width: 100%;
+        min-height: 280px;
+    }
+
+    .food-overlay {
+        min-height: 280px;
+        padding: 25px;
+    }
+
+    .food-content h1 {
+        font-size: 30px;
+    }
+
+    .food-description {
+        font-size: 13px;
+    }
+
+    .food-footer {
+        display: none;
+    }
+
+    .form-section {
+        width: 100%;
+        min-height: auto;
+        padding: 45px 25px;
+    }
+
+    .mobile-brand {
+        display: block;
+    }
+}
