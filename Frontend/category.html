@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Bite - Category Management</title>
+    <link rel="stylesheet" href="category.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">CLOUD BITE</h2>
+            <p class="tagline">Admin Panel</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="food.html">Food Management</a>
+                <a href="category.html" class="active">Category Management</a>
+                <a href="#">Orders</a>
+                <a href="#">Customers</a>
+                <a href="#">Riders</a>
+                <a href="#">Meal Plans</a>
+                <a href="#">Promotions</a>
+                <a href="#">Payments</a>
+                <a href="#">Reviews</a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Category Management</h1>
+                    <p>Manage your food categories</p>
+                </div>
+                <div class="admin-profile">Admin</div>
+            </header>
+
+            <!-- Add Category Form -->
+            <section class="form-section">
+                <h2 id="formTitle">Add New Category</h2>
+
+                <form id="categoryForm">
+
+                    <input type="hidden" id="editIndex">
+
+                    <div class="form-group">
+                        <label for="categoryName">Category Name</label>
+                        <input
+                            type="text"
+                            id="categoryName"
+                            placeholder="Enter category name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <textarea
+                            id="categoryDescription"
+                            placeholder="Enter category description"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryStatus">Status</label>
+                        <select id="categoryStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitBtn" class="add-btn">
+                            Add Category
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-btn"
+                            onclick="resetForm()"
+                        >
+                            Clear
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Category List -->
+            <section class="list-section">
+
+                <div class="section-header">
+                    <h2>All Categories</h2>
+
+                    <input
+                        type="text"
+                        id="searchCategory"
+                        placeholder="Search category..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message">
+                    No categories added yet.
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="category.js"></script>
+</body>
+</html>
