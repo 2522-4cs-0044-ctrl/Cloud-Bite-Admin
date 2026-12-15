@@ -1,0 +1,408 @@
+
+/* =================================
+   CLOUD BITE FOOD MANAGEMENT
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #FAF8F5;
+    color: #3E2723;
+}
+
+/* Main Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #3E2723;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo h2 {
+    color: #FF8A50;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    color: #E8D9D2;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    color: #F5EDE8;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #E65100;
+    color: white;
+}
+
+.logout-btn {
+    margin-top: auto;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background-color: #E65100;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #BF360C;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+/* Header */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #8D7770;
+    font-size: 14px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    background-color: #E65100;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Food Form */
+.food-form-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(62, 39, 35, 0.07);
+    margin-bottom: 30px;
+}
+
+.food-form-section h2 {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E5D8D0;
+    border-radius: 8px;
+    background-color: #FFFEFC;
+    color: #3E2723;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #E65100;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.add-btn,
+.cancel-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn {
+    background-color: #E65100;
+    color: white;
+}
+
+.add-btn:hover {
+    background-color: #BF360C;
+}
+
+.cancel-btn {
+    background-color: #F0E8E3;
+    color: #3E2723;
+}
+
+.cancel-btn:hover {
+    background-color: #E3D5CC;
+}
+
+/* Food List */
+.food-list-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(62, 39, 35, 0.07);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+#searchFood {
+    width: 250px;
+    padding: 11px 14px;
+    border: 1px solid #E5D8D0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchFood:focus {
+    border-color: #E65100;
+}
+
+/* Food Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #F0E8E3;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #FAF8F5;
+    color: #8D7770;
+}
+
+td {
+    color: #5D4037;
+}
+
+/* Availability */
+.available {
+    background-color: #E1F4E8;
+    color: #247A43;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.unavailable {
+    background-color: #FFE4E0;
+    color: #B3261E;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Action Buttons */
+.edit-btn,
+.delete-btn {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.edit-btn {
+    background-color: #D97706;
+}
+
+.delete-btn {
+    background-color: #C62828;
+}
+
+.edit-btn:hover {
+    background-color: #B45309;
+}
+
+.delete-btn:hover {
+    background-color: #A61B1B;
+}
+
+/* Empty Message */
+#emptyMessage {
+    text-align: center;
+    padding: 20px;
+    color: #A1887F;
+    font-size: 14px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #A1887F;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 1000px) {
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .logout-btn {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .admin-profile span {
+        display: none;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #searchFood {
+        width: 100%;
+    }
+
+    .food-form-section,
+    .food-list-section {
+        padding: 17px;
+    }
+}
