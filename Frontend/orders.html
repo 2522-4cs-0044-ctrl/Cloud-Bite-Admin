@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Bite - Order Management</title>
+    <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">CLOUD BITE</h2>
+            <p class="tagline">Admin Panel</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="food.html">Food Management</a>
+                <a href="category.html">Category Management</a>
+                <a href="orders.html" class="active">Order Management</a>
+                <a href="#">Customers</a>
+                <a href="#">Riders</a>
+                <a href="#">Meal Plans</a>
+                <a href="#">Promotions</a>
+                <a href="#">Payments</a>
+                <a href="#">Reviews</a>
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Order Management</h1>
+                    <p>View and manage customer orders</p>
+                </div>
+
+                <div class="admin-profile">Admin</div>
+            </header>
+
+            <!-- Order Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Orders</h3>
+                    <p id="pendingOrders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Preparing Orders</h3>
+                    <p id="preparingOrders">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Delivered Orders</h3>
+                    <p id="deliveredOrders">0</p>
+                </div>
+
+            </section>
+
+            <!-- Orders Table -->
+            <section class="orders-section">
+
+                <div class="section-header">
+                    <h2>All Customer Orders</h2>
+
+                    <input
+                        type="text"
+                        id="searchOrder"
+                        placeholder="Search order or customer..."
+                    >
+                </div>
+
+                <div class="filter-section">
+                    <label for="statusFilter">Filter by Status:</label>
+
+                    <select id="statusFilter">
+                        <option value="All">All Orders</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Ready">Ready</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Food Items</th>
+                                <th>Total (PKR)</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message">
+                    No orders available.
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="orders.js"></script>
+</body>
+</html>
