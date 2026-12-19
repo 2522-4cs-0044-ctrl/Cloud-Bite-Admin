@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promotions | Cloud Bite</title>
+
+    <!-- Promotions CSS -->
+    <link rel="stylesheet" href="promotions.css">
+</head>
+<body>
+
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>CLOUD BITE</h2>
+            <p class="sidebar-tagline">Admin Panel</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="food.html">Food Management</a>
+                <a href="category.html">Categories</a>
+                <a href="orders.html">Orders</a>
+                <a href="customers.html">Customers</a>
+                <a href="riders.html">Riders</a>
+                <a href="mealplans.html">Meal Plans</a>
+                <a href="deliveryzones.html">Delivery Zones</a>
+                <a href="promotions.html" class="active">Promotions</a>
+                <a href="payments.html">Payments</a>
+                <a href="reviews.html">Reviews & Feedback</a>
+                <a href="index.html">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="page-header">
+                <div>
+                    <h1>Promotions & Discounts</h1>
+                    <p>Manage your Cloud Bite discount coupons.</p>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Promotions</h3>
+                    <p id="totalPromotions">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Active Promotions</h3>
+                    <p id="activePromotions">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Inactive Promotions</h3>
+                    <p id="inactivePromotions">0</p>
+                </div>
+
+            </section>
+
+            <!-- Add Promotion Form -->
+            <section class="form-section">
+                <h2 id="formTitle">Add New Promotion</h2>
+
+                <form id="promotionForm">
+
+                    <input type="hidden" id="editIndex">
+
+                    <div class="form-group">
+                        <label for="promoCode">Promo Code</label>
+                        <input
+                            type="text"
+                            id="promoCode"
+                            placeholder="Example: SAVE20"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discountType">Discount Type</label>
+                        <select id="discountType" required>
+                            <option value="">Select Discount Type</option>
+                            <option value="Percentage">Percentage</option>
+                            <option value="Fixed Amount">Fixed Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="discountValue">Discount Value</label>
+                        <input
+                            type="number"
+                            id="discountValue"
+                            placeholder="Enter discount value"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="minimumOrder">Minimum Order Amount (PKR)</label>
+                        <input
+                            type="number"
+                            id="minimumOrder"
+                            placeholder="Enter minimum order amount"
+                            min="0"
+                            value="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">Expiry Date</label>
+                        <input type="date" id="expiryDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="promoStatus">Promotion Status</label>
+                        <select id="promoStatus" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="saveButton">
+                        Add Promotion
+                    </button>
+
+                    <button type="button" id="cancelButton" hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Promotions Table -->
+            <section class="table-section">
+
+                <h2>All Promotions</h2>
+
+                <input
+                    type="text"
+                    id="searchPromotion"
+                    placeholder="Search by promo code..."
+                >
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Promo Code</th>
+                                <th>Discount Type</th>
+                                <th>Discount Value</th>
+                                <th>Minimum Order</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="promotionTableBody">
+                            <!-- Promotions will appear here -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Promotions JavaScript -->
+    <script src="promotions.js"></script>
+
+</body>
+</html>
