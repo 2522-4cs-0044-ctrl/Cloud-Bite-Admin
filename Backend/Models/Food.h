@@ -4,7 +4,7 @@
 
 #include <iostream>
 #include <string>
-#include <stdexcept>       // Exception handling ke liye
+#include <stdexcept>
 
 using namespace std;
 
@@ -21,8 +21,8 @@ public:
     // Default constructor
     Food()
     {
-        name = "unknown";  // Set default food name
-        price = 0.0;       // Set default price
+        name = "unknown";
+        price = 0.0;
     }
 
     // Parameterized constructor
@@ -40,18 +40,18 @@ public:
             throw invalid_argument("Food price cannot be negative!");
         }
 
-        name = Foodname;   // Assign food name
-        price = Foodprice; // Assign food price
+        name = Foodname;
+        price = Foodprice;
     }
 
     // Getter returns food name
-    string getname()
+    string getname() const
     {
         return name;
     }
 
     // Getter returns food price
-    double getprice()
+    double getprice() const
     {
         return price;
     }
@@ -59,25 +59,23 @@ public:
     // Setter updates food name
     void setName(string newName)
     {
-        // Check whether new name is empty
         if (newName.empty())
         {
             throw invalid_argument("Food name cannot be empty!");
         }
 
-        name = newName;    // Update food name
+        name = newName;
     }
 
     // Setter updates food price
     void setPrice(double newPrice)
     {
-        // Check whether new price is negative
         if (newPrice < 0)
         {
             throw invalid_argument("Food price cannot be negative!");
         }
 
-        price = newPrice;  // Update food price
+        price = newPrice;
     }
 };
 
