@@ -1,12 +1,8 @@
-
 #ifndef ADMIN_H
 #define ADMIN_H
-
 #include <iostream>
 #include "User.h"
-
 using namespace std;
-
 // Admin class inherits from User class
 class Admin : public User
 {
@@ -17,11 +13,18 @@ private:
 
 public:
 
-    // Parameterized constructor
+    // First constructor: Admin name and email
     Admin(string adminName, string adminEmail)
         : User(adminName, adminEmail)
     {
-        adminCount++;       // Increase admin count
+        adminCount++;       // Increase Admin count
+    }
+
+    // Second constructor: Admin name only
+    Admin(string adminName)
+        : Admin(adminName, "not-provided@cloudbite.com")
+    {
+        // Call first constructor with a default email
     }
 
     // Static member function
