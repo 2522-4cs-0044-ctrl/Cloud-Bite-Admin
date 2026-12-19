@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | Cloud Bite</title>
+
+    <!-- Payments CSS -->
+    <link rel="stylesheet" href="payments.css">
+</head>
+<body>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>CLOUD BITE</h2>
+            <p class="sidebar-tagline">Admin Panel</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="food.html">Food Management</a>
+                <a href="category.html">Categories</a>
+                <a href="orders.html">Orders</a>
+                <a href="customers.html">Customers</a>
+                <a href="riders.html">Riders</a>
+                <a href="mealplans.html">Meal Plans</a>
+                <a href="deliveryzones.html">Delivery Zones</a>
+                <a href="promotions.html">Promotions</a>
+                <a href="payments.html" class="active">Payments</a>
+                <a href="reviews.html">Reviews & Feedback</a>
+                <a href="index.html">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Page Header -->
+            <header class="page-header">
+                <div>
+                    <h1>Payment Management</h1>
+                    <p>Manage and monitor customer payments.</p>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Payments</h3>
+                    <p id="totalPayments">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Paid Payments</h3>
+                    <p id="paidPayments">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Pending Payments</h3>
+                    <p id="pendingPayments">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Total Revenue</h3>
+                    <p id="totalRevenue">PKR 0</p>
+                </div>
+
+            </section>
+
+            <!-- Add Payment Form -->
+            <section class="form-section">
+
+                <h2 id="formTitle">Add New Payment</h2>
+
+                <form id="paymentForm">
+
+                    <input type="hidden" id="editIndex">
+
+                    <div class="form-group">
+                        <label for="paymentId">Payment ID</label>
+                        <input
+                            type="number"
+                            id="paymentId"
+                            placeholder="Example: 1001"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderId">Order ID</label>
+                        <input
+                            type="number"
+                            id="orderId"
+                            placeholder="Example: 101"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Enter customer name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (PKR)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter payment amount"
+                            min="1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="JazzCash">JazzCash</option>
+                            <option value="EasyPaisa">EasyPaisa</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentStatus">Payment Status</label>
+                        <select id="paymentStatus" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="saveButton">
+                        Add Payment
+                    </button>
+
+                    <button type="button" id="cancelButton" hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Payment Records -->
+            <section class="table-section">
+
+                <h2>All Payment Records</h2>
+
+                <!-- Search -->
+                <input
+                    type="text"
+                    id="searchPayment"
+                    placeholder="Search by customer name or payment ID..."
+                >
+
+                <!-- Filter -->
+                <select id="statusFilter">
+                    <option value="All">All Payments</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Failed">Failed</option>
+                </select>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentTableBody">
+                            <!-- Payment records appear here -->
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Payments JavaScript -->
+    <script src="payments.js"></script>
+
+</body>
+</html>
