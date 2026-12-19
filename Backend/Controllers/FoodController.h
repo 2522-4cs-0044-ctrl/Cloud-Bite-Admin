@@ -1,14 +1,12 @@
-
-
 #ifndef FOODCONTROLLER_H
 #define FOODCONTROLLER_H
+#include <iostream>
+#include <limits>
+#include <stdexcept>                 // Exception handling
+#include "../Models/FoodModel.h"
+#include "../Views/FoodView.h"
 
-#include <iostream>                 // Input and output library
-#include <limits>                   // Clear input buffer
-#include "../Models/FoodModel.h"    // Include FoodModel
-#include "../Views/FoodView.h"      // Include FoodView
-
-using namespace std;                // Use standard namespace
+using namespace std;
 
 // FoodController connects Model and View
 class FoodController
@@ -29,56 +27,60 @@ public:
     // Start food management system
     void run()
     {
-        int choice;                  // Store Admin menu choice
+        int choice = 0;              // Store admin menu choice
 
-        // Repeat menu until Admin exits
         do
         {
             view.showMenu();         // Display menu
 
-            cin >> choice;           // Read Admin choice
+            cin >> choice;           // Get admin choice
 
             // Check whether input is valid
             if (cin.fail())
             {
-                cin.clear();         // Clear input error
+                cin.clear();
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
                 cout << "\nInvalid input! Enter a number." << endl;
                 continue;
             }
 
-            // Clear remaining input from buffer
+            // Clear input buffer
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-            // Perform operation according to Admin choice
             switch (choice)
             {
                 case 1:
                 {
-                    // Get food details from View
-                    string name = view.getFoodName();
-                    double price = view.getFoodPrice();
-
-                    // Check whether price input is valid
-                    if (cin.fail())
+                    try
                     {
-                        cin.clear();
+                        // Get food details
+                        string name = view.getFoodName();
+                        double price = view.getFoodPrice();
+
+                        // Check whether price input is valid
+                        if (cin.fail())
+                        {
+                            cin.clear();
+                            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                            throw invalid_argument("Invalid food price!");
+                        }
+
+                        // Clear input buffer
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                        cout << "\nInvalid price!" << endl;
-                        break;
+
+                        // Create Food object
+                        Food food(name, price);
+
+                        // Add food through Model
+                        model.addFood(food);
+
+                        cout << "\nFood added successfully!" << endl;
                     }
-
-                    // Clear input buffer
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-                    // Create Food object
-                    Food food(name, price);
-
-                    // Add food through Model
-                    model.addFood(food);
-
-                    // Display success message
-                    view.showSuccessMessage();
+                    catch (const exception& e)
+                    {
+                        // Display exception message
+                        cout << "\nError: " << e.what() << endl;
+                    }
 
                     break;
                 }
@@ -93,57 +95,63 @@ public:
 
                 case 3:
                 {
-                    // Display existing food records
-                    model.viewFoods();
-
-                    // Check whether any food exists
-                    if (model.getFoodCount() == 0)
+                    try
                     {
-                        break;
-                    }
+                        // Display existing food records
+                        model.viewFoods();
 
-                    // Get selected food number
-                    int number = view.getFoodNumber();
+                        // Check whether any food exists
+                        if (model.getFoodCount() == 0)
+                        {
+                            break;
+                        }
 
-                    // Check whether number input is valid
-                    if (cin.fail())
-                    {
-                        cin.clear();
+                        // Get food number
+                        int number = view.getFoodNumber();
+
+                        // Validate food number input
+                        if (cin.fail())
+                        {
+                            cin.clear();
+                            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                            throw invalid_argument("Invalid food number!");
+                        }
+
+                        // Clear input buffer
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                        cout << "\nInvalid food number!" << endl;
-                        break;
-                    }
 
-                    // Clear input buffer
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                        // Get updated details
+                        string newName = view.getFoodName();
+                        double newPrice = view.getFoodPrice();
 
-                    // Get updated food details
-                    string newName = view.getFoodName();
-                    double newPrice = view.getFoodPrice();
+                        // Validate updated price input
+                        if (cin.fail())
+                        {
+                            cin.clear();
+                            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                            throw invalid_argument("Invalid food price!");
+                        }
 
-                    // Check whether price input is valid
-                    if (cin.fail())
-                    {
-                        cin.clear();
+                        // Clear input buffer
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                        cout << "\nInvalid price!" << endl;
-                        break;
+
+                        // Update selected food
+                        bool updated = model.updateFood(number - 1, newName, newPrice);
+
+                        // Display result
+                        if (updated)
+                        {
+                            cout << "\nFood updated successfully!" << endl;
+                        }
+                        else
+                        {
+                            cout << "\nFood not found!" << endl;
+                        }
                     }
-
-                    // Clear input buffer
-                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-
-                    // Update selected food through Model
-                    bool updated = model.updateFood(number - 1, newName, newPrice);
-
-                    // Display result
-                    if (updated)
+                    catch (const exception& e)
                     {
-                        view.showUpdateMessage();
-                    }
-                    else
-                    {
-                        view.showErrorMessage();
+                        // Display exception message
+                        cout << "\nError: " << e.what() << endl;
                     }
 
                     break;
@@ -151,7 +159,7 @@ public:
 
                 case 4:
                 {
-                    // Display food records before deletion
+                    // Display food records
                     model.viewFoods();
 
                     // Check whether any food exists
@@ -175,17 +183,17 @@ public:
                     // Clear input buffer
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-                    // Delete selected food through Model
+                    // Delete selected food
                     bool deleted = model.deleteFood(number - 1);
 
-                    // Display deletion result
+                    // Display result
                     if (deleted)
                     {
-                        view.showDeleteMessage();
+                        cout << "\nFood deleted successfully!" << endl;
                     }
                     else
                     {
-                        view.showErrorMessage();
+                        cout << "\nFood not found!" << endl;
                     }
 
                     break;
@@ -201,14 +209,12 @@ public:
 
                 default:
                 {
-                    // Handle invalid menu choice
                     cout << "\nInvalid choice! Try again." << endl;
                 }
             }
 
-        } while (choice != 5);       // Continue until Admin exits
+        } while (choice != 5);
     }
 };
 
 #endif
-

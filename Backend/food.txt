@@ -1,2 +1,3 @@
 chicken|200
 chicken biryani|500
+mahkan|900
