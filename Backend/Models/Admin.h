@@ -7,7 +7,6 @@ using namespace std;
 class Admin : public User
 {
 private:
-
     // Static data member shared by all Admin objects
     static int adminCount;
 
@@ -17,32 +16,36 @@ public:
     Admin(string adminName, string adminEmail)
         : User(adminName, adminEmail)
     {
-        adminCount++;       // Increase Admin count
+        adminCount++; // Increase Admin count
+        cout << "Admin Constructor Called: " << name << endl;
     }
 
     // Second constructor: Admin name only
     Admin(string adminName)
         : Admin(adminName, "not-provided@cloudbite.com")
     {
-        // Call first constructor with a default email
+        // Calls the first constructor
+    }
+
+    // Destructor: Called automatically when object is destroyed
+    ~Admin()
+    {
+        cout << "Admin Destructor Called: " << name << endl;
+        adminCount--; // Decrease Admin count
     }
 
     // Static member function
     static int getAdminCount()
     {
-        return adminCount;  // Return total Admin objects
+        return adminCount;
     }
 
     // Override parent class function
     void displayRole() override
     {
         cout << "\n===== ADMIN INFORMATION =====" << endl;
-
-        // Display inherited user information
         cout << "Admin Name: " << name << endl;
         cout << "Admin Email: " << email << endl;
-
-        // Display admin role
         cout << "Role: Administrator" << endl;
     }
 };
