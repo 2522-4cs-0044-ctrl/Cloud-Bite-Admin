@@ -30,5 +30,17 @@ class Food
     {
         return price;
     }
+       // Setter to update food name
+    void setName(string newName)
+    {
+        name = newName;
+    }
 
-};
+    // Setter to update food price
+    void setPrice(double newPrice)
+    {
+        price = newPrice;
+    }
+
+}; // Class ends here
+

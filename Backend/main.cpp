@@ -1,16 +1,21 @@
-# include <iostream>
-# include "Models/Food.h"
+#include <iostream>
+#include "Models/Food.h"
 using namespace std;
 int main()
 {
-    // creating an object using default constructor 
-    Food food1; // call a default constructor
-    // creating an object using parameterized constructor 
-    Food food2("chicken biryani",450);
-    // dislaying food details 
-    cout << "Food 1:"<<food1.getname()<<endl;
-    cout << "price:"<<food1.getprice()<<endl;
-    cout <<"\nFood 2:"<<food2.getname()<<endl;
-    cout << "price:"<<food2.getprice()<<endl;
+    // Create food object using parameterized constructor
+    Food food1("Chicken Biryani", 450);
+    // Display original food details
+    cout << "Before Update:" << endl;
+    cout << "Food Name: " << food1.getname() << endl;
+    cout << "Food Price: " << food1.getprice() << endl;
+    // Update food name using setter
+    food1.setName("Beef Biryani");
+    // Update food price using setter
+    food1.setPrice(550);
+    // Display updated food details
+    cout << "\nAfter Update:" << endl;
+    cout << "Food Name: " << food1.getname() << endl;
+    cout << "Food Price: " << food1.getprice() << endl;
     return 0;
 }

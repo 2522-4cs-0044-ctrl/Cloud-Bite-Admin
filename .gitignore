@@ -1,0 +1,14 @@
+# C++ executable files
+*.exe
+
+# C++ object files
+*.o
+*.obj
+
+# Temporary testing files
+compile-log.txt
+compiler-error.txt
+test.cpp
+
+# VS Code settings
+.vscode/
