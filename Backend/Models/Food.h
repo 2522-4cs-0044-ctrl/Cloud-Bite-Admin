@@ -1,3 +1,4 @@
+
 #ifndef FOOD_H
 #define FOOD_H
 
@@ -10,23 +11,24 @@ using namespace std;
 class Food
 {
 private:
-    string name;                 // Store food name
-    double price;                // Store food price
+
+    string name;             // Store food name
+    double price;            // Store food price
 
 public:
 
     // Default constructor
     Food()
     {
-        name = "unknown";        // Set default name
-        price = 0.0;             // Set default price
+        name = "unknown";
+        price = 0.0;
     }
 
     // Parameterized constructor
     Food(string Foodname, double Foodprice)
     {
-        name = Foodname;         // Assign food name
-        price = Foodprice;       // Assign food price
+        name = Foodname;
+        price = Foodprice;
     }
 
     // Getter returns food name

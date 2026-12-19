@@ -1,0 +1,2 @@
+chicken|200
+chicken biryani|500

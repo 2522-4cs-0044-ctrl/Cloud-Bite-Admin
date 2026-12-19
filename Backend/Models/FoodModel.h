@@ -1,39 +1,43 @@
-
 #ifndef FOODMODEL_H
 #define FOODMODEL_H
-
-#include <iostream>                  // Input and output library
-#include <vector>                    // Store multiple food objects
-#include "Food.h"                    // Include Food class
-
-using namespace std;                 // Use standard namespace
-
-// FoodModel manages all food records
+#include <iostream>
+#include <vector>
+#include <fstream>      // File read and write ke liye
+#include <sstream>      // File data ko separate karne ke liye
+#include "Food.h"
+using namespace std;
+// FoodModel manages food records and file handling
 class FoodModel
 {
 private:
-
-    vector<Food> foods;               // Store multiple Food objects
+    vector<Food> foods;              // Store multiple Food objects
 
 public:
+
+    // Constructor loads saved food records from file
+    FoodModel()
+    {
+        loadFromFile();
+    }
 
     // Add a new food item
     void addFood(const Food& food)
     {
-        foods.push_back(food);        // Add food to vector
+        foods.push_back(food);       // Add food to vector
+        saveToFile();                // Save updated list in file
     }
 
     // Display all available food items
     void viewFoods()
     {
-        // Check whether the food list is empty
+        // Check whether food list is empty
         if (foods.empty())
         {
             cout << "\nNo food items available!" << endl;
-            return;                   // Stop function
+            return;
         }
 
-        // Loop through all food records
+        // Display all food records
         for (size_t i = 0; i < foods.size(); i++)
         {
             cout << "\nFood Number: " << i + 1 << endl;
@@ -45,34 +49,36 @@ public:
     // Update an existing food item
     bool updateFood(int index, string newName, double newPrice)
     {
-        // Check whether the index is valid
+        // Check whether selected index is valid
         if (index < 0 || index >= static_cast<int>(foods.size()))
         {
-            return false;             // Food not found
+            return false;
         }
 
-        // Update food name
+        // Update food details
         foods[index].setName(newName);
-
-        // Update food price
         foods[index].setPrice(newPrice);
 
-        return true;                  // Update successful
+        saveToFile();                // Save updated records
+
+        return true;
     }
 
     // Delete an existing food item
     bool deleteFood(int index)
     {
-        // Check whether the selected index is valid
+        // Check whether selected index is valid
         if (index < 0 || index >= static_cast<int>(foods.size()))
         {
-            return false;             // Return false if invalid
+            return false;
         }
 
-        // Remove selected food from vector
+        // Remove selected food item
         foods.erase(foods.begin() + index);
 
-        return true;                  // Return true if deletion succeeds
+        saveToFile();                // Save remaining records
+
+        return true;
     }
 
     // Return total number of food items
@@ -81,7 +87,74 @@ public:
         return static_cast<int>(foods.size());
     }
 
+    // Save all food records into food.txt
+    void saveToFile()
+    {
+        // Open file in output mode
+        ofstream file("food.txt");
+
+        // Check whether file opened successfully
+        if (!file.is_open())
+        {
+            cout << "\nError: Unable to save food records!" << endl;
+            return;
+        }
+
+        // Write every food record into file
+        for (size_t i = 0; i < foods.size(); i++)
+        {
+            file << foods[i].getname() << "|"
+                 << foods[i].getprice() << endl;
+        }
+
+        // Close the file
+        file.close();
+    }
+
+    // Load previously saved food records from food.txt
+    void loadFromFile()
+    {
+        // Open file in input mode
+        ifstream file("food.txt");
+
+        // If file does not exist, start with an empty list
+        if (!file.is_open())
+        {
+            return;
+        }
+
+        string line;                 // Store one line from file
+
+        // Read file line by line
+        while (getline(file, line))
+        {
+            stringstream ss(line);   // Separate food details
+
+            string name;             // Store food name
+            string priceText;        // Store price as text
+
+            // Extract name and price using | separator
+            if (getline(ss, name, '|') && getline(ss, priceText))
+            {
+                try
+                {
+                    // Convert price text into double
+                    double price = stod(priceText);
+
+                    // Create food object and add it to vector
+                    foods.push_back(Food(name, price));
+                }
+                catch (...)
+                {
+                    // Skip invalid records
+                    cout << "\nInvalid food record found in file!" << endl;
+                }
+            }
+        }
+
+        // Close the file
+        file.close();
+    }
 };
 
 #endif
-
