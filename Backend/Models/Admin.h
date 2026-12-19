@@ -10,12 +10,24 @@ using namespace std;
 // Admin class inherits from User class
 class Admin : public User
 {
+private:
+
+    // Static data member shared by all Admin objects
+    static int adminCount;
+
 public:
 
     // Parameterized constructor
     Admin(string adminName, string adminEmail)
         : User(adminName, adminEmail)
     {
+        adminCount++;       // Increase admin count
+    }
+
+    // Static member function
+    static int getAdminCount()
+    {
+        return adminCount;  // Return total Admin objects
     }
 
     // Override parent class function
@@ -32,5 +44,7 @@ public:
     }
 };
 
-#endif
+// Define and initialize static data member
+int Admin::adminCount = 0;
 
+#endif
