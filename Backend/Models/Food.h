@@ -77,6 +77,12 @@ public:
 
         price = newPrice;
     }
+
+    // Overload == operator to compare two food names
+    bool operator==(const Food& other) const
+    {
+        return name == other.name;
+    }
 };
 
 #endif
