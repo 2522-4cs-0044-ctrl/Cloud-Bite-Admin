@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Page character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive page for mobile and desktop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>Delivery Zones | Cloud Bite</title>
+
+    <!-- Connect Delivery Zones CSS -->
+    <link rel="stylesheet" href="deliveryzones.css">
+</head>
+
+<body>
+
+    <!-- Main dashboard layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+
+            <!-- Brand name -->
+            <div class="brand">
+                <h2>CLOUD BITE</h2>
+                <p>Admin Panel</p>
+            </div>
+
+            <!-- Dashboard navigation links -->
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html">Dashboard</a>
+                <a href="food.html">Food Management</a>
+                <a href="category.html">Categories</a>
+                <a href="orders.html">Orders</a>
+                <a href="customers.html">Customers</a>
+                <a href="riders.html">Riders</a>
+                <a href="mealplans.html">Meal Plans</a>
+
+                <!-- Current active page -->
+                <a href="deliveryzones.html" class="active">
+                    Delivery Zones
+                </a>
+
+                <a href="promotions.html">Promotions</a>
+                <a href="payments.html">Payments</a>
+                <a href="reviews.html">Reviews & Feedback</a>
+
+                <!-- Logout navigation -->
+                <a href="index.html" class="logout">Logout</a>
+
+            </nav>
+        </aside>
+
+        <!-- Main page content -->
+        <main class="main-content">
+
+            <!-- Top heading section -->
+            <header class="topbar">
+                <div>
+                    <h1>Delivery Zones</h1>
+                    <p>Manage your kitchen delivery areas</p>
+                </div>
+
+                <div class="admin-info">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Delivery zone summary cards -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h3>Total Zones</h3>
+                    <p id="totalZones">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Active Zones</h3>
+                    <p id="activeZones">0</p>
+                </div>
+
+                <div class="summary-card">
+                    <h3>Inactive Zones</h3>
+                    <p id="inactiveZones">0</p>
+                </div>
+
+            </section>
+
+            <!-- Add delivery zone form -->
+            <section class="content-card">
+
+                <h2 id="formHeading">Add New Delivery Zone</h2>
+
+                <form id="zoneForm">
+
+                    <!-- Zone name input -->
+                    <div class="form-group">
+                        <label for="zoneName">Zone Name</label>
+                        <input
+                            type="text"
+                            id="zoneName"
+                            placeholder="Enter zone name"
+                            required
+                        >
+                    </div>
+
+                    <!-- Delivery area input -->
+                    <div class="form-group">
+                        <label for="zoneArea">Area / Location</label>
+                        <input
+                            type="text"
+                            id="zoneArea"
+                            placeholder="Enter delivery area"
+                            required
+                        >
+                    </div>
+
+                    <!-- Delivery charges input -->
+                    <div class="form-group">
+                        <label for="deliveryCharges">
+                            Delivery Charges (PKR)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="deliveryCharges"
+                            placeholder="Enter delivery charges"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                    <!-- Zone availability selection -->
+                    <div class="form-group">
+                        <label for="zoneStatus">Zone Status</label>
+
+                        <select id="zoneStatus" required>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <!-- Form action buttons -->
+                    <div class="form-buttons">
+
+                        <button type="submit" id="submitButton">
+                            Add Delivery Zone
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelButton"
+                            class="cancel-btn"
+                            style="display: none;"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Delivery zones table -->
+            <section class="content-card">
+
+                <div class="table-heading">
+                    <h2>All Delivery Zones</h2>
+
+                    <!-- Search delivery zones -->
+                    <input
+                        type="text"
+                        id="searchZone"
+                        placeholder="Search delivery zones..."
+                    >
+                </div>
+
+                <!-- Table containing delivery zone records -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Zone ID</th>
+                                <th>Zone Name</th>
+                                <th>Area</th>
+                                <th>Charges</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <!-- JavaScript will display records here -->
+                        <tbody id="zoneTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Message when no zones are available -->
+                <p id="emptyMessage">
+                    No delivery zones available.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Connect Delivery Zones JavaScript -->
+    <script src="deliveryzones.js"></script>
+
+</body>
+</html>
