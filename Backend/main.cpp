@@ -1,21 +1,17 @@
-#include <iostream>
-#include "Models/Food.h"
-using namespace std;
+#include <iostream>                       // Include input and output library
+#include "Controllers/FoodController.h"   // Include FoodController
+using namespace std;                      // Use standard C++ namespace
+// Main function: Program execution starts here
 int main()
 {
-    // Create food object using parameterized constructor
-    Food food1("Chicken Biryani", 450);
-    // Display original food details
-    cout << "Before Update:" << endl;
-    cout << "Food Name: " << food1.getname() << endl;
-    cout << "Food Price: " << food1.getprice() << endl;
-    // Update food name using setter
-    food1.setName("Beef Biryani");
-    // Update food price using setter
-    food1.setPrice(550);
-    // Display updated food details
-    cout << "\nAfter Update:" << endl;
-    cout << "Food Name: " << food1.getname() << endl;
-    cout << "Food Price: " << food1.getprice() << endl;
+    // Create FoodModel object to manage food records
+    FoodModel model;
+    // Create FoodView object to handle input and output
+    FoodView view;
+    // Create FoodController and connect Model with View
+    FoodController controller(model, view);
+    // Start the Cloud Bite food management system
+    controller.run();
+    // Return 0 to indicate successful program execution
     return 0;
 }

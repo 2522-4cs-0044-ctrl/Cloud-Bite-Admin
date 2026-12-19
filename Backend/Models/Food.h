@@ -1,46 +1,57 @@
-# include <iostream>
-# include <string>
+#ifndef FOOD_H
+#define FOOD_H
+
+#include <iostream>
+#include <string>
+
 using namespace std;
+
+// Food class represents one food item
 class Food
 {
-    //data members 
-    private:
-    string name;
-    double price;
-    public:
-    // constructor 
+private:
+    string name;                 // Store food name
+    double price;                // Store food price
+
+public:
+
+    // Default constructor
     Food()
     {
-        name ="unknown"; //set default name
-        price =0.0; // default price
+        name = "unknown";        // Set default name
+        price = 0.0;             // Set default price
     }
-    // parameterized constructor 
-    Food(string Foodname,double Foodprice)
+
+    // Parameterized constructor
+    Food(string Foodname, double Foodprice)
     {
-        name = Foodname;
-        price = Foodprice;
+        name = Foodname;         // Assign food name
+        price = Foodprice;       // Assign food price
     }
-    //getter for food name 
-    string getname() // getname is basically return foodname
+
+    // Getter returns food name
+    string getname()
     {
         return name;
     }
-    // getter for food price 
-    double getprice() // getprice is basically used for return a price 
+
+    // Getter returns food price
+    double getprice()
     {
         return price;
     }
-       // Setter to update food name
+
+    // Setter updates food name
     void setName(string newName)
     {
         name = newName;
     }
 
-    // Setter to update food price
+    // Setter updates food price
     void setPrice(double newPrice)
     {
         price = newPrice;
     }
+};
 
-}; // Class ends here
-
+#endif
