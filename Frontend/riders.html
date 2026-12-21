@@ -1,33 +1,49 @@
-```html
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Rider Management | Cloud Bite</title>
+
     <link rel="stylesheet" href="riders.css">
 </head>
+
 <body>
 
+    <!-- Sidebar -->
     <div class="sidebar">
+
         <h2>CLOUD BITE</h2>
         <p>Admin Panel</p>
 
-        <a href="dashboard.html">Dashboard</a>
-        <a href="food.html">Food Management</a>
-        <a href="category.html">Category Management</a>
-        <a href="orders.html">Orders</a>
-        <a href="customers.html">Customers</a>
-        <a href="riders.html" class="active">Rider Management</a>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="food.html">Food Management</a>
+            <a href="category.html">Categories</a>
+            <a href="orders.html">Orders</a>
+            <a href="customers.html">Customers</a>
+            <a href="riders.html" class="active">Riders</a>
+            <a href="mealplans.html">Meal Plans</a>
+            <a href="deliveryzones.html">Delivery Zones</a>
+            <a href="promotions.html">Promotions</a>
+            <a href="payments.html">Payments</a>
+            <a href="reviews.html">Reviews</a>
+        </nav>
+
     </div>
 
+    <!-- Main Content -->
     <main class="main-content">
+
         <header>
             <h1>Rider Management</h1>
             <p>Manage your delivery riders</p>
         </header>
 
+        <!-- Statistics -->
         <section class="stats">
+
             <div class="stat-card">
                 <h3>Total Riders</h3>
                 <h2 id="totalRiders">0</h2>
@@ -42,35 +58,53 @@
                 <h3>Inactive Riders</h3>
                 <h2 id="inactiveRiders">0</h2>
             </div>
+
         </section>
 
+        <!-- Add / Update Rider -->
         <section class="form-section">
+
             <h2>Add / Update Rider</h2>
 
             <form id="riderForm">
+
                 <input type="hidden" id="editIndex">
 
                 <div class="form-grid">
+
                     <div>
                         <label>Rider Name</label>
-                        <input type="text" id="riderName"
-                               placeholder="Enter rider name" required>
+                        <input
+                            type="text"
+                            id="riderName"
+                            placeholder="Enter rider name"
+                            required
+                        >
                     </div>
 
                     <div>
                         <label>Email</label>
-                        <input type="email" id="riderEmail"
-                               placeholder="Enter email" required>
+                        <input
+                            type="email"
+                            id="riderEmail"
+                            placeholder="Enter email"
+                            required
+                        >
                     </div>
 
                     <div>
                         <label>Phone</label>
-                        <input type="tel" id="riderPhone"
-                               placeholder="03XXXXXXXXX" required>
+                        <input
+                            type="tel"
+                            id="riderPhone"
+                            placeholder="03XXXXXXXXX"
+                            required
+                        >
                     </div>
 
                     <div>
                         <label>Vehicle Type</label>
+
                         <select id="vehicleType" required>
                             <option value="">Select Vehicle</option>
                             <option value="Bike">Bike</option>
@@ -80,32 +114,53 @@
 
                     <div>
                         <label>Vehicle Number</label>
-                        <input type="text" id="vehicleNumber"
-                               placeholder="Enter vehicle number" required>
+
+                        <input
+                            type="text"
+                            id="vehicleNumber"
+                            placeholder="Enter vehicle number"
+                            required
+                        >
                     </div>
 
                     <div>
                         <label>Status</label>
+
                         <select id="riderStatus">
                             <option value="Active">Active</option>
                             <option value="Inactive">Inactive</option>
                         </select>
                     </div>
+
                 </div>
 
-                <button type="submit" id="submitBtn">Add Rider</button>
-                <button type="button" id="clearBtn">Clear</button>
+                <button type="submit" id="submitBtn">
+                    Add Rider
+                </button>
+
+                <button type="button" id="clearBtn">
+                    Clear
+                </button>
+
             </form>
+
         </section>
 
+        <!-- Riders Table -->
         <section class="table-section">
+
             <h2>All Riders</h2>
 
-            <input type="text" id="searchRider"
-                   placeholder="Search rider...">
+            <input
+                type="text"
+                id="searchRider"
+                placeholder="Search rider..."
+            >
 
             <div class="table-container">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -119,14 +174,19 @@
                     </thead>
 
                     <tbody id="ridersTableBody"></tbody>
+
                 </table>
+
             </div>
 
             <p id="emptyMessage">No riders found.</p>
+
         </section>
+
     </main>
 
+    <!-- JavaScript -->
     <script src="riders.js"></script>
+
 </body>
 </html>
-```
