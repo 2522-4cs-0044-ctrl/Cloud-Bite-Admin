@@ -1,0 +1,1 @@
+{"customerPhone":"03112428232","items":[{"name":"Chicken Tikka Pizza","price":900,"quantity":1},{"name":"Chicken Rice Bowl","price":400,"quantity":1}],"subtotal":1300,"delivery":150,"total":1450,"payment":"Cash on Delivery"}

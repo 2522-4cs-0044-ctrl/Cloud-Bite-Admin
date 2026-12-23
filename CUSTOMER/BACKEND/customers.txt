@@ -1,0 +1,2 @@
+{"name":"Madiha","phone":"03112428232","address":"phase 2 karachi","password":"madiha123"}
+{"name":"fariha","phone":"03242412111","address":"smchs karachi","password":"fariha123."}
