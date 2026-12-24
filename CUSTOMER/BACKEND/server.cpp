@@ -156,6 +156,49 @@ int main() {
                   R"({"status":"success","message":"CLOUD BITE Backend Connected!"})");
     });
 
+    // Get all food items from Admin food.txt
+    server.Get("/api/foods", [](const httplib::Request&,
+                                httplib::Response& response) {
+        std::ifstream input("..\\..\\Backend\\food.txt");
+
+        if (!input.is_open()) {
+            send_json(response, 500,
+                      R"({"status":"error","message":"Unable to read food data."})");
+            return;
+        }
+
+        std::ostringstream json;
+        json << "{\"status\":\"success\",\"foods\":[";
+
+        std::string line;
+        bool first = true;
+
+        while (std::getline(input, line)) {
+            std::istringstream row(line);
+            std::string name;
+            std::string priceText;
+
+            if (std::getline(row, name, '|') &&
+                std::getline(row, priceText) && !name.empty()) {
+                try {
+                    double price = std::stod(priceText);
+
+                    if (!first) json << ",";
+
+                    json << "{\"name\":\"" << json_escape(name)
+                         << "\",\"price\":" << price << "}";
+
+                    first = false;
+                }
+                catch (...) {
+                    continue;
+                }
+            }
+        }
+
+        json << "]}";
+        send_json(response, 200, json.str());
+    });
     server.Post("/api/register", [](const httplib::Request& request,
                                     httplib::Response& response) {
         Customer customer;
